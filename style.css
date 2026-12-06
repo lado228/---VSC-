@@ -1,7 +1,39 @@
+:root {
+    --bg-main: #F9F7EC;
+    --bg-card: #FCFBF5;
+    --text-main: #162918;
+    --text-muted: #2c3b2d;
+    --text-subtle: #3a4a3b;
+    --accent: #1E4D22;
+    --accent-hover: #143617;
+    --border-color: #162918;
+    --border-light: rgba(22, 41, 24, 0.18);
+    --input-border: #788276;
+    --nav-bg: rgba(249, 247, 236, 0.92);
+}
+
+body.dark-mode {
+    --bg-main: #0E1710;
+    --bg-card: #152218;
+    --text-main: #F2EFE2;
+    --text-muted: #C8D1C6;
+    --text-subtle: #9FAEA0;
+    --accent: #3B8242;
+    --accent-hover: #4C9B54;
+    --border-color: #D8D4C5;
+    --border-light: rgba(242, 239, 226, 0.16);
+    --input-border: #556657;
+    --nav-bg: rgba(14, 23, 16, 0.92);
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    transition: background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html {
@@ -9,11 +41,12 @@ html {
 }
 
 body {
-    background-color: #F9F7EC;
-    color: #162918;
+    background-color: var(--bg-main);
+    color: var(--text-main);
     font-family: 'Plus Jakarta Sans', sans-serif;
     line-height: 1.6;
 }
+
 
 h1, h2, .brand, .footer-brand {
     font-family: 'Cormorant Garamond', serif;
@@ -775,4 +808,173 @@ body.portal-active .portal-long-btn {
     justify-content: center;
     gap: 14px;
     flex-wrap: wrap;
+}
+
+/* Smooth Slide Fade-In */
+.slide {
+    display: none;
+    opacity: 0;
+}
+
+.slide.active-slide {
+    display: block;
+    animation: smoothFadeIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes smoothFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header Right Layout & Theme Toggle Button */
+.nav-right {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand {
+    cursor: pointer;
+}
+
+.theme-toggle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background-color: transparent;
+    color: var(--text-main);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                background-color 0.35s ease,
+                color 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.theme-toggle-btn:hover {
+    background-color: var(--text-main);
+    color: var(--bg-main);
+    transform: rotate(22deg) scale(1.06);
+}
+
+/* Dark Mode Overrides for Hardcoded Colors */
+body.dark-mode .navbar,
+body.dark-mode .loader-overlay,
+body.dark-mode .modal-box,
+body.dark-mode .nav-menu {
+    background-color: var(--bg-main);
+}
+
+body.dark-mode .navbar {
+    border-bottom: 1px solid var(--border-light);
+}
+
+body.dark-mode .brand,
+body.dark-mode .nav-link,
+body.dark-mode .section-title,
+body.dark-mode .welcome-heading,
+body.dark-mode .geo-card-body h3,
+body.dark-mode .geo-card-footer,
+body.dark-mode .feedback-card .author,
+body.dark-mode .member-cta p,
+body.dark-mode .form-group label,
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea,
+body.dark-mode .modal-box h2,
+body.dark-mode .loader-text {
+    color: var(--text-main);
+}
+
+body.dark-mode .body-text,
+body.dark-mode .sub-text,
+body.dark-mode .process-item p,
+body.dark-mode .feedback-card .quote,
+body.dark-mode .portal-subtitle,
+body.dark-mode .geo-card-body p,
+body.dark-mode .modal-box p,
+body.dark-mode .footer-grid,
+body.dark-mode .footer-col a {
+    color: var(--text-muted);
+}
+
+body.dark-mode .geo-region {
+    color: var(--text-subtle);
+}
+
+body.dark-mode .feedback-band,
+body.dark-mode .geo-card {
+    background-color: var(--bg-card);
+    border-color: var(--border-light);
+}
+
+body.dark-mode .nav-link.active,
+body.dark-mode .nav-link:hover,
+body.dark-mode .modal-box,
+body.dark-mode .nav-menu {
+    border-color: var(--border-color);
+}
+
+body.dark-mode .burger-btn span,
+body.dark-mode .process-item .line {
+    background-color: var(--text-main);
+}
+
+body.dark-mode .btn-outline-dark,
+body.dark-mode .arrow-btn {
+    border-color: var(--border-color);
+    color: var(--text-main);
+}
+
+body.dark-mode .btn-outline-dark:hover,
+body.dark-mode .arrow-btn:hover {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+}
+
+body.dark-mode .btn-solid,
+body.dark-mode .card-detail-btn,
+body.dark-mode .portal-long-btn,
+body.dark-mode .geo-tag {
+    background-color: var(--accent);
+}
+
+body.dark-mode .btn-solid:hover,
+body.dark-mode .card-detail-btn:hover,
+body.dark-mode .portal-long-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea {
+    border-color: var(--input-border);
+}
+
+body.dark-mode .form-group input:focus,
+body.dark-mode .form-group textarea:focus {
+    border-color: var(--accent);
+}
+
+body.dark-mode .hero {
+    background: linear-gradient(
+        180deg,
+        #1f2921 0%,
+        #263128 38%,
+        #2d2718 62%,
+        #111c10 84%,
+        #081009 100%
+    );
 }
