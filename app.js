@@ -348,7 +348,33 @@ document.addEventListener('DOMContentLoaded', () => {
     if (prevBtn && track) prevBtn.addEventListener('click', () => track.scrollBy({ left: -300, behavior: 'smooth' }));
     if (nextBtn && track) nextBtn.addEventListener('click', () => track.scrollBy({ left: 300, behavior: 'smooth' }));
 
+        const articleSlide = document.getElementById('articleSlide');
+    const backToPortalBtn = document.getElementById('backToPortalBtn');
+
     document.querySelectorAll('.card-detail-btn').forEach(btn => {
-        btn.addEventListener('click', () => alert(btn.getAttribute('data-info')));
+        btn.addEventListener('click', () => {
+            const card = btn.closest('.geo-card');
+            document.getElementById('artTag').textContent = card.querySelector('.geo-tag').textContent;
+            document.getElementById('artRegion').textContent = card.querySelector('.geo-region').textContent;
+            document.getElementById('artTitle').textContent = card.querySelector('h3').textContent;
+            document.getElementById('artImg').src = card.querySelector('img').src;
+            document.getElementById('artText').textContent = btn.getAttribute('data-info');
+
+            if (loader) loader.classList.add('active');
+            setTimeout(() => {
+                Object.values(slides).forEach(s => { if (s) s.classList.remove('active-slide'); });
+                if (articleSlide) articleSlide.classList.add('active-slide');
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                setTimeout(() => { if (loader) loader.classList.remove('active'); }, 150);
+            }, 400);
+        });
     });
+
+    if (backToPortalBtn) {
+        backToPortalBtn.addEventListener('click', () => {
+            if (articleSlide) articleSlide.classList.remove('active-slide');
+            openSlide('portal', false);
+        });
+    }
+
 });
