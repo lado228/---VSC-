@@ -256,3 +256,39 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 });
+
+// 9. SEARCH BAR FILTERING
+document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'geoSearchInput') {
+        const query = e.target.value.toLowerCase().trim();
+        const clearBtn = document.getElementById('clearSearchBtn');
+        const cards = document.querySelectorAll('.geo-card');
+        const noResults = document.getElementById('noSearchResults');
+        let visibleCount = 0;
+
+        if (clearBtn) {
+            clearBtn.style.display = query.length > 0 ? 'block' : 'none';
+        }
+
+        cards.forEach(card => {
+            const isMatch = card.textContent.toLowerCase().includes(query);
+            card.style.display = isMatch ? 'flex' : 'none';
+            if (isMatch) visibleCount++;
+        });
+
+        if (noResults) {
+            noResults.style.display = visibleCount === 0 ? 'block' : 'none';
+        }
+    }
+});
+
+document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'clearSearchBtn') {
+        const input = document.getElementById('geoSearchInput');
+        if (input) {
+            input.value = '';
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+            input.focus();
+        }
+    }
+});
